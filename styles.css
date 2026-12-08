@@ -257,3 +257,25 @@ h1,h2,h3,p,.box,.location-card{overflow-wrap:anywhere}
   #prods .ord>.btn{font-size:.76rem}
 }
 @media (prefers-reduced-motion:reduce){.js .rv:not(.in){opacity:1;transform:none}}
+/* منع التوسّع الأفقي */
+html, body { overflow-x: clip; max-width: 100%; }
+.hero { overflow-x: clip; }
+
+/* الدايرة المضيئة تفضل جوه الشاشة */
+.hero::before { inset-inline-end: 0 !important; }
+@media (max-width:680px){
+  .hero::before { width: 60vw !important; height: 60vw !important; }
+}
+
+/* اسم الشركة يلف بدل ما يتقطع بـ ... */
+@media (max-width:680px){
+  .logo { min-width: 0; flex: 1 1 0; }
+  .logo span {
+    max-width: none !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    line-height: 1.25;
+    font-size: .88rem;
+  }
+}
